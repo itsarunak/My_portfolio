@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>G. Arun Kumar | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
             --primary: #007bff;
@@ -12,6 +13,7 @@
             --light: #f4f7f6;
             --white: #ffffff;
             --text: #333;
+            --github: #24292e;
         }
 
         * {
@@ -21,11 +23,14 @@
             font-family: 'Segoe UI', Tahoma, sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--light);
             color: var(--text);
             line-height: 1.6;
-            scroll-behavior: smooth;
         }
 
         /* Navigation */
@@ -52,22 +57,47 @@
 
         /* Hero Section */
         header {
-            height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), 
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), 
                         url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1350&q=80');
             background-size: cover;
+            background-position: center;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
             color: var(--white);
-            padding: 0 10%;
+            padding: 100px 10% 40px;
+        }
+
+        /* Fixed Profile Image Styles to prevent head cutting */
+        .profile-container {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            /* 'contain' ensures the full image fits inside the circle */
+            object-fit: contain; 
+            /* 'top' ensures the framing starts from the top of the photo */
+            object-position: top center;
+            background-color: #fff;
         }
 
         header h1 { font-size: 3.5rem; margin-bottom: 0.5rem; }
         
-        /* Contact Info in Header */
         .contact-bar {
             margin-bottom: 1.5rem;
             display: flex;
@@ -93,17 +123,21 @@
         .btn-group { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
         
         .btn {
-            padding: 0.8rem 2rem;
+            padding: 0.8rem 1.8rem;
             text-decoration: none;
             border-radius: 5px;
             font-weight: bold;
             transition: 0.3s;
             cursor: pointer;
             border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .btn-main { background: var(--primary); color: white; }
         .btn-wa { background: var(--whatsapp); color: white; }
+        .btn-github { background: var(--github); color: white; }
         .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
 
         /* Content Sections */
@@ -127,7 +161,6 @@
             gap: 20px;
         }
 
-        /* Skills */
         .skills-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
         .skill-tag {
             background: #eef2f7;
@@ -139,11 +172,15 @@
         }
 
         footer { background: var(--dark); color: white; text-align: center; padding: 4rem 10%; }
-        
+        .footer-links { margin: 20px 0; display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; }
+        .footer-links a { color: var(--primary); text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .footer-links a:hover { text-decoration: underline; }
+
         @media (max-width: 768px) {
             header h1 { font-size: 2.5rem; }
             .nav-links { display: none; }
             .contact-bar { flex-direction: column; gap: 10px; }
+            .profile-container { width: 170px; height: 170px; }
         }
     </style>
 </head>
@@ -160,18 +197,28 @@
     </nav>
 
     <header id="home">
+        <div class="profile-container">
+            <img src="Arun Kumar.png" alt="G. Arun Kumar" class="profile-img">
+        </div>
+
         <h1>G. Arun Kumar</h1>
-        
         <div class="contact-bar">
-            <a href="tel:+916380274904">📞 +91 6380274904</a>
-            <a href="mailto:arungopalanak@gmail.com">✉️ arungopalanak@gmail.com</a>
+            <a href="tel:+916380274904"><i class="fas fa-phone"></i> +91 6380274904</a>
+            <a href="mailto:arungopalanak@gmail.com"><i class="fas fa-envelope"></i> arungopalanak@gmail.com</a>
         </div>
 
         <p>B.Tech IT Graduate | Software Development & Manual Testing Intern</p>
         
         <div class="btn-group">
-            <a href="https://wa.me/916380274904" class="btn btn-wa">WhatsApp Me</a>
-            <a href="Arun_Kumar_Resume.pdf" download class="btn btn-main">Download Resume</a>
+            <a href="https://wa.me/916380274904" target="_blank" class="btn btn-wa">
+                <i class="fab fa-whatsapp"></i> WhatsApp Me
+            </a>
+            <a href="https://github.com/itsarunak" target="_blank" class="btn btn-github">
+                <i class="fab fa-github"></i> GitHub Profile
+            </a>
+            <a href="G.Arunkumar RESUME.pdf" download class="btn btn-main">
+                <i class="fas fa-file-download"></i> Download Resume
+            </a>
         </div>
     </header>
 
@@ -247,12 +294,14 @@
     <footer>
         <h2>G. Arun Kumar</h2>
         <p style="margin: 10px 0; opacity: 0.8;">Current Location: Chennai || Home: 1/115, Bajanai kovil Street, Thavani village, Thiruvannamalai, 604503</p>
-        <div style="margin: 20px 0;">
-            <a href="https://www.linkedin.com/in/arun-kumar-g-b8b0112a3" style="color: var(--primary); text-decoration: none; font-weight: bold;">LinkedIn Profile</a>
+        
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/arun-kumar-g-b8b0112a3" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/itsarunak" target="_blank"><i class="fab fa-github"></i> GitHub</a>
         </div>
+
         <p style="font-size: 0.8rem; opacity: 0.5;">&copy; 2026 G. Arun Kumar. All rights reserved.</p>
     </footer>
 
 </body>
-
 </html>
